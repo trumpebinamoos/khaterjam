@@ -25,8 +25,8 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Install Android platform
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37" > /dev/null
+      # Android SDK روی runner هست؛ Gradle پلتفرم‌های لازم را خودش دانلود می‌کند
+      - uses: android-actions/setup-android@v3
 
       - name: Install dependencies and sync web app
         run: |
