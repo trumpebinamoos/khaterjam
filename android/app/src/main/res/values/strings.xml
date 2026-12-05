@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">خاطرجمع</string>
+    <string name="title_activity_main">خاطرجمع</string>
+    <string name="package_name">com.khatirjam.app</string>
+    <string name="custom_url_scheme">com.khatirjam.app</string>
+</resources>

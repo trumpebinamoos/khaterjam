@@ -1,0 +1,22 @@
+{
+  "name": "khatirjam",
+  "version": "1.0.0",
+  "private": true,
+  "description": "خاطرجمع - اپ مالی شخصی (نسخه اندروید با Capacitor)",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "sync": "npm run build:web && npx cap sync android",
+    "icons": "npx @capacitor/assets generate --android --iconBackgroundColor '#105e56' --iconBackgroundColorDark '#105e56' --splashBackgroundColor '#105e56' --splashBackgroundColorDark '#105e56'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.0"
+  }
+}

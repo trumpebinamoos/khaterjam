@@ -1,0 +1,8 @@
+{
+  "appId": "com.khatirjam.app",
+  "appName": "خاطرجمع",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
