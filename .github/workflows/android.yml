@@ -25,9 +25,6 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      # Android SDK روی runner هست؛ Gradle پلتفرم‌های لازم را خودش دانلود می‌کند
-      - uses: android-actions/setup-android@v3
-
       - name: Install dependencies and sync web app
         run: |
           npm ci
@@ -56,6 +53,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x gradlew
+          # Android SDK روی runner هست؛ Gradle پلتفرم‌های لازم را خودش دانلود می‌کند
           if [ -n "$KEYSTORE_FILE" ]; then
             ./gradlew --no-daemon assembleRelease
             cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/khatirjam.apk"
