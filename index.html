@@ -7474,7 +7474,7 @@
                 ok: '☁️ ذخیره ابری فعال است؛ داده‌ها در حساب شما می‌مانند.',
                 saving: '☁️ در حال ذخیره در حساب...',
                 error: '⚠️ ذخیره ابری ناموفق بود؛ داده‌ها فعلاً فقط روی همین مرورگر هستند.',
-                local: 'داده‌ها فقط روی همین مرورگر ذخیره می‌شوند. برای اطمینان، پشتیبان بگیرید.'
+                local: isNativeApp() ? 'داده‌ها فقط روی همین گوشی ذخیره می‌شوند. برای اطمینان، پشتیبان بگیرید.' : 'داده‌ها فقط روی همین مرورگر ذخیره می‌شوند. برای اطمینان، پشتیبان بگیرید.'
             };
             el.textContent = map[kind] || '';
         }
@@ -7608,6 +7608,7 @@
 
         // دانلود فایل: داخل Claude از قابلیت دانلود استفاده می‌شود، در غیر این صورت دانلود معمولی مرورگر
         async function saveFile(filename, content, mime, okMsg) {
+            if (isNativeApp()) { await saveFileNative(filename, content, okMsg); return; }
             try {
                 const dl = (window.claude && typeof window.claude.use === 'function') ? await window.claude.use('downloads') : null;
                 if (dl) {
@@ -7634,7 +7635,61 @@
             }
         }
 
-        window.addEventListener('DOMContentLoaded', () => { initApp(); startHadithRotation(); });
+        // =========================================================================
+        // نسخهٔ اندروید (APK ساخته‌شده با Capacitor)
+        // =========================================================================
+        function isNativeApp() {
+            return !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+        }
+
+        // در اندروید دانلود مرورگری کار نمی‌کند: فایل در پوشهٔ Documents/Khatirjam ذخیره می‌شود و پنجرهٔ اشتراک‌گذاری باز می‌شود
+        async function saveFileNative(filename, content, okMsg) {
+            const P = window.Capacitor.Plugins || {};
+            const fs = P.Filesystem, share = P.Share;
+            if (!fs) { showToast('ذخیره فایل در این نسخه ممکن نشد.', 'error'); return; }
+            let savedToDocs = false;
+            try {
+                await fs.writeFile({ path: 'Khatirjam/' + filename, data: content, directory: 'DOCUMENTS', encoding: 'utf8', recursive: true });
+                savedToDocs = true;
+            } catch (e) { console.warn('documents write', e); }
+            try {
+                const r = await fs.writeFile({ path: filename, data: content, directory: 'CACHE', encoding: 'utf8' });
+                if (savedToDocs) showToast(okMsg + ' (پوشه Documents/Khatirjam)', 'success');
+                if (share) await share.share({ title: filename, files: [r.uri], dialogTitle: 'ذخیره یا ارسال فایل' });
+                else if (!savedToDocs) showToast('ذخیره فایل ممکن نشد.', 'error');
+            } catch (e) {
+                const msg = String((e && e.message) || e);
+                if (/cancel/i.test(msg)) { if (!savedToDocs) showToast('ارسال فایل لغو شد.', 'info'); return; }
+                console.error('native save', e);
+                if (!savedToDocs) showToast('ذخیره فایل ممکن نشد.', 'error');
+            }
+        }
+
+        // دکمهٔ «بازگشت» گوشی: اول پنجرهٔ باز بسته می‌شود، بعد به صفحهٔ اصلی برمی‌گردد، و در آخر برنامه به پس‌زمینه می‌رود
+        function setupNativeApp() {
+            if (!isNativeApp()) return;
+            const appPlugin = (window.Capacitor.Plugins || {}).App;
+            if (!appPlugin) return;
+            const isOpen = id => { const el = document.getElementById(id); return !!el && !el.classList.contains('hidden'); };
+            const layers = [
+                ['confirm-modal', () => closeConfirmModal()],
+                ['edit-modal', () => closeEditModal()],
+                ['cat-editor-modal', () => closeCatEditor()],
+                ['search-modal', () => closeSearchResults()],
+                ['review-modal', () => closeDailyReview()],
+                ['streak-modal', () => closeStreak()],
+                ['menu-modal', () => closeMenu()]
+            ];
+            appPlugin.addListener('backButton', () => {
+                for (const [id, close] of layers) {
+                    if (isOpen(id)) { close(); return; }
+                }
+                if (route && (route.tab !== 'home' || route.expenseCatId)) { navigateTo('home'); return; }
+                appPlugin.minimizeApp();
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => { setupNativeApp(); initApp(); startHadithRotation(); });
     </script>
 </body>
 </html>
