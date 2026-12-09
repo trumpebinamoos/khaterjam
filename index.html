@@ -3297,7 +3297,7 @@
                 </div>
             </div>
 
-            <!-- ابزارهای هدر: شعله، حریم خصوصی و منو (بقیه ابزارها داخل منو) -->
+            <!-- ابزارهای هدر: شعله، تم، حریم خصوصی و منو (بقیه ابزارها داخل منو) -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <!-- شعله پیوستگی (Streak) - مشترک بین همه صفحه‌ها -->
                 <button onclick="openStreak()" id="streak-btn" title="شعله پیوستگی"
@@ -3306,13 +3306,19 @@
                     <span id="streak-count" class="absolute -top-1.5 -left-1.5 min-w-[16px] h-4 px-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] font-black leading-[14px] text-center pointer-events-none text-sky-500 dark:text-sky-400">۰</span>
                 </button>
 
+                <!-- تغییر تم روشن / تاریک -->
+                <button onclick="toggleTheme()" id="theme-toggle-btn" title="تغییر تم روشن و تاریک" aria-label="تغییر تم روشن و تاریک"
+                    class="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-amber-500 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">
+                    <i data-lucide="moon" id="theme-icon" class="w-4 h-4"></i>
+                </button>
+
                 <!-- حالت حریم خصوصی (مخفی‌کردن مبلغ‌ها) -->
                 <button onclick="togglePrivacy()" id="privacy-btn" title="حالت حریم خصوصی" aria-pressed="false"
                     class="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">
                     <i data-lucide="lock-open" id="privacy-icon" class="w-4 h-4"></i>
                 </button>
 
-                <!-- منو: تم، اکسل، پشتیبان و بازیابی -->
+                <!-- منو: اکسل، پشتیبان و بازیابی -->
                 <button onclick="openMenu()" id="menu-btn" title="منو" aria-label="منو"
                     class="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">
                     <i data-lucide="menu" class="w-4 h-4"></i>
@@ -3547,11 +3553,6 @@
                     <h2 class="text-sm font-extrabold text-slate-800 dark:text-white">منو</h2>
                     <button onclick="closeMenu()" aria-label="بستن" class="p-1.5 rounded-xl text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-800/60 transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
                 </div>
-
-                <button onclick="toggleTheme()" id="theme-toggle-btn" class="w-full flex items-center gap-3 p-3 rounded-2xl bg-white/50 dark:bg-slate-900/40 border border-white/60 dark:border-slate-700/60 hover:bg-white/80 dark:hover:bg-slate-800/60 transition-colors text-right">
-                    <span class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-slate-800 text-amber-500 dark:text-amber-400 flex items-center justify-center shrink-0"><i data-lucide="moon" id="theme-icon" class="w-5 h-5"></i></span>
-                    <span class="flex-1 min-w-0"><span class="block font-bold text-sm text-slate-900 dark:text-white">تغییر تم</span><span class="block text-[11px] text-slate-500 dark:text-slate-400">جابه‌جایی بین حالت روشن و تاریک</span></span>
-                </button>
 
                 <button onclick="exportCSV(); closeMenu();" class="w-full flex items-center gap-3 p-3 rounded-2xl bg-white/50 dark:bg-slate-900/40 border border-white/60 dark:border-slate-700/60 hover:bg-white/80 dark:hover:bg-slate-800/60 transition-colors text-right">
                     <span class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0"><i data-lucide="file-spreadsheet" class="w-5 h-5"></i></span>
